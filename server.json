@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.traceradar-ru/mcp",
+  "title": "Трейс Радар",
+  "description": "Мониторинг сайтов и серверов Трейс Радар: проверки, инциденты, страницы статуса, вебхуки и звонки",
+  "version": "0.1.0",
+  "websiteUrl": "https://traceradar.ru",
+  "repository": { "url": "https://github.com/traceradar-ru/mcp", "source": "github" },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@traceradar/mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "TRACERADAR_API_KEY",
+          "description": "Ключ API проекта: кабинет traceradar.ru, раздел «API»",
+          "isRequired": true,
+          "isSecret": true,
+          "placeholder": "traceradar_…"
+        },
+        {
+          "name": "TRACERADAR_READ_ONLY",
+          "description": "1 — только чтение: изменяющих инструментов нет",
+          "choices": ["0", "1"]
+        },
+        {
+          "name": "TRACERADAR_TOOLSETS",
+          "description": "Группы инструментов через запятую: servers, incidents, status_pages, webhooks, notifications, calls, activity. Пусто — все"
+        },
+        {
+          "name": "TRACERADAR_SKIP_CONFIRM",
+          "description": "1 — выполнять изменения без confirm. Удаление всегда требует confirm",
+          "choices": ["0", "1"]
+        }
+      ]
+    }
+  ]
+}

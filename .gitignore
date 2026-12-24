@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tgz
+*.log
+.DS_Store
+.env*
+
+# Настройки MCP-клиентов: в них бывает ключ
+.mcp.json
+.cursor/
+.vscode/
+.codex/
+.devin/

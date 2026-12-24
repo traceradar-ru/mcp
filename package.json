@@ -1,0 +1,56 @@
+{
+  "name": "@traceradar/mcp",
+  "mcpName": "io.github.traceradar-ru/mcp",
+  "version": "0.1.0",
+  "description": "MCP-сервер Трейс Радар: мониторинг сайтов и серверов, инциденты и страницы статуса из вашего ИИ-помощника",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "traceradar",
+    "monitoring",
+    "uptime",
+    "status-page",
+    "incidents"
+  ],
+  "homepage": "https://traceradar.ru",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/traceradar-ru/mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/traceradar-ru/mcp/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "traceradar-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "check": "npm run typecheck && npm test && npm run build",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}
