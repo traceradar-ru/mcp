@@ -138,4 +138,4 @@ default_tools_approval_mode = "writes"
 
 ## Links
 
-Report vulnerabilities to admin@traceradar.ru ([SECURITY.md](SECURITY.md)). License: [MIT](LICENSE).
+Report vulnerabilities to info@traceradar.ru ([SECURITY.md](SECURITY.md)). License: [MIT](LICENSE).
