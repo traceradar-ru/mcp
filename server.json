@@ -3,7 +3,7 @@
   "name": "io.github.traceradar-ru/mcp",
   "title": "Трейс Радар",
   "description": "Мониторинг сайтов и серверов Трейс Радар: проверки, инциденты, страницы статуса, вебхуки и звонки",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "websiteUrl": "https://traceradar.ru",
   "repository": { "url": "https://github.com/traceradar-ru/mcp", "source": "github" },
   "packages": [
@@ -11,7 +11,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@traceradar/mcp",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "runtimeHint": "npx",
       "transport": { "type": "stdio" },
       "environmentVariables": [

@@ -1,7 +1,7 @@
 {
   "name": "@traceradar/mcp",
   "mcpName": "io.github.traceradar-ru/mcp",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "MCP-сервер Трейс Радар: мониторинг сайтов и серверов, инциденты и страницы статуса из вашего ИИ-помощника",
   "keywords": [
     "mcp",
