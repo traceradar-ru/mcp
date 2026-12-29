@@ -272,6 +272,27 @@ export const incidentTools = [
   }),
 
   writeTool({
+    name: 'incident_analyze',
+    title: 'Попросить разбор',
+    description:
+      'Просит Трейс AI разобрать инцидент. Новые разбираются сами: нужно, если разбора нет, он не получился или с тех пор что-то изменилось. Готов обычно за минуту — в analysis (incident_get).',
+    toolset: 'incidents',
+    scopes: ['incidents.manage'],
+    idempotent: false,
+    destructive: false,
+    input: incident,
+    plan: async ({ incident }, api) => {
+      const card = await peek(() => getCard(api, incident))
+      return {
+        summary: 'Трейс AI разберёт инцидент ещё раз.',
+        preview: { incident: card ? brief(card.incident) : { id: incident } },
+        warnings: ['Один инцидент можно разобрать до пяти раз.'],
+        execute: (w) => w.send('POST', '/incidents/{incident}/analysis', { params: { incident } }),
+      }
+    },
+  }),
+
+  writeTool({
     name: 'incident_delete',
     title: 'Удалить инцидент',
     description: 'Удаляет завершённый инцидент вместе с историей и диагностикой, аптайм пересчитывается без него. Необратимо. Если инцидент ошибочный — лучше incident_false_positive.',

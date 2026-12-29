@@ -46,6 +46,7 @@ const ARGS = {
   incident_false_positive: { incident: U, value: true },
   incident_postmortem: { incident: U, text: 'Причина: диск' },
   incident_resolve: { incident: U },
+  incident_analyze: { incident: U },
   incident_delete: { incident: U },
   status_pages_list: {},
   status_page_get: { page: U },
@@ -78,7 +79,7 @@ const ARGS = {
   activity_list: { section: 'monitoring', from: '2026-12-01T00:00:00Z', per_page: 20 },
 }
 
-test('каждый инструмент вызван, все запросы есть в спецификации, все 45 операций покрыты', async () => {
+test('каждый инструмент вызван, все запросы есть в спецификации, все 46 операций покрыты', async () => {
   const names = (await mcp.tools()).map((t) => t.name)
   assert.deepEqual(names.toSorted(), Object.keys(ARGS).toSorted())
   for (const def of defs) {

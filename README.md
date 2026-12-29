@@ -255,6 +255,7 @@ codex mcp add traceradar --env TRACERADAR_API_KEY=traceradar_… -- npx -y @trac
 | `incident_false_positive` | Отметить ложным | `incidents.read`, `incidents.manage` | изменение |
 | `incident_postmortem` | Записать разбор | `incidents.read`, `incidents.manage` | изменение |
 | `incident_resolve` | Закрыть инцидент | `incidents.read`, `incidents.manage` | изменение |
+| `incident_analyze` | Попросить разбор | `incidents.manage` | изменение |
 | `incident_delete` | Удалить инцидент | `incidents.manage` | удаление |
 
 ### Страницы статуса — `status_pages`

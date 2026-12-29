@@ -143,7 +143,7 @@ test('вебхук, номер, правило и настройки звонк�
   const { id: _, mine: _m, position: _p, state: _s, updated_at: _u, ...fields } = n
   assert.deepEqual(sent(), { ...fields, delay_minutes: 9 })
   await mcp.call('calls_settings_update', { off_hours: 'skip', confirm: true })
-  assert.deepEqual(sent(), { attempts: 2, off_hours: 'skip', version: 3 })
+  assert.deepEqual(sent(), { mode: 'chain', attempts: 2, off_hours: 'skip', version: 3 })
   await mcp.call('notification_rule_update', { category: 'dns', enabled: false, confirm: true })
   assert.deepEqual(sent(), { enabled: false, all: false, targets: ['email:primary'] })
 })

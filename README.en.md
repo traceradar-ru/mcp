@@ -108,6 +108,7 @@ default_tools_approval_mode = "writes"
 | `incident_false_positive` | `incidents` | `incidents.read`, `incidents.manage` | write |
 | `incident_postmortem` | `incidents` | `incidents.read`, `incidents.manage` | write |
 | `incident_resolve` | `incidents` | `incidents.read`, `incidents.manage` | write |
+| `incident_analyze` | `incidents` | `incidents.manage` | write |
 | `incident_delete` | `incidents` | `incidents.manage` | delete |
 | `status_pages_list` | `status_pages` | `status_pages.read` | read |
 | `status_page_get` | `status_pages` | `status_pages.read` | read |

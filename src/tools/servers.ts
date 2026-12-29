@@ -217,7 +217,7 @@ export const serverTools = [
     scopes: ['servers.read'],
     more: 'Листайте через offset и limit или уточните status, type, q.',
     input: {
-      status: z.enum(['up', 'down', 'pending', 'paused']).optional().describe('Только с этим состоянием'),
+      status: z.enum(['up', 'problem', 'down', 'pending', 'paused']).optional().describe('Только с этим состоянием; problem — сервер отвечает, но проверка не прошла'),
       type: z.enum(TYPES).optional().describe('Только этот вид проверки'),
       q: z.string().max(200).optional().describe('Часть названия или адреса, без учёта регистра'),
       ...localPage(50, 200),

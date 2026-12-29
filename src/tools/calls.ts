@@ -45,7 +45,7 @@ interface CallNumber extends Json {
   version: number
 }
 interface Calls extends Json {
-  settings: { attempts: number; off_hours: string; version: number }
+  settings: { mode: string; attempts: number; off_hours: string; version: number }
   numbers: CallNumber[]
 }
 
@@ -87,22 +87,23 @@ export const callTools = [
   writeTool({
     name: 'calls_settings_update',
     title: 'Изменить настройки звонков',
-    description: 'Меняет число кругов обзвона и поведение вне окна номера. Передавайте только то, что меняется.',
+    description: 'Меняет, кому звонить при сбое, число попыток и поведение вне окна номера. Передавайте только то, что меняется.',
     toolset: 'calls',
     scopes: manage,
     idempotent: true,
     destructive: true,
     input: {
-      attempts: intIn(1, 10).optional().describe('Сколько раз пройти по цепочке номеров, 1–10'),
+      mode: z.enum(['chain', 'all']).optional().describe('Кому звонить: chain — по кругу, до первого ответа, all — всем сразу'),
+      attempts: intIn(1, 10).optional().describe('Сколько раз пройти по цепочке номеров (chain) или звонить каждому, пока не ответит (all), 1–10'),
       off_hours: z.enum(['defer', 'skip']).optional().describe('Сбой вне окна номера: defer — позвонить в начале окна, skip — не звонить'),
       ...expectedVersion,
     },
-    plan: async ({ attempts, off_hours, expected_version }, api) => {
-      const changes = defined({ attempts, off_hours })
+    plan: async ({ mode, attempts, off_hours, expected_version }, api) => {
+      const changes = defined({ mode, attempts, off_hours })
       requireChanges(changes)
       const { version, ...before } = (await getCalls(api)).settings
       checkVersion(version, expected_version)
-      const next = { attempts: before.attempts, off_hours: before.off_hours, ...changes }
+      const next = { mode: before.mode, attempts: before.attempts, off_hours: before.off_hours, ...changes }
       return {
         summary: 'Настройки звонков проекта будут изменены.',
         preview: { changes: diff(before, next) },
